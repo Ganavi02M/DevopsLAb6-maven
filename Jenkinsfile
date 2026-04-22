@@ -1,16 +1,18 @@
+
 pipeline {
     agent any
 
     tools {
-        maven 'Maven3'
-        jdk 'JDK17'
+        maven 'Maven'
+        jdk 'JDK21'
     }
 
     stages {
 
         stage('Checkout') {
             steps {
-                git 'https://github.com/Ganavi02M/DevopsLAb6-maven.git'
+                git branch: 'main', url:'https://github.com/Ganavi02M/DevopsLAb6-maven.git',
+                credentialsId: 'github-token'
             }
         }
 
@@ -30,7 +32,13 @@ pipeline {
             steps {
                 sh 'mvn package'
             }
+        
+        
+        }
+        stage('Run Application') {
+            steps {
+                sh 'mvn exec:java -Dexec.mainClass="com.example.app.App"'
+            }
         }
     }
 }
-
