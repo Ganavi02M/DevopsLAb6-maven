@@ -10,7 +10,7 @@ pipeline {
 
         stage('Checkout') {
             steps {
-                git 'https://github.com/Naveen04jan/demo-app.git'
+                git 'https://github.com/Ganavi02M/DevopsLAb6-maven.git'
             }
         }
 
